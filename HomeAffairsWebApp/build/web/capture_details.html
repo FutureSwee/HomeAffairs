@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<!--
+To change this license header, choose License Headers in Project Properties.
+To change this template file, choose Tools | Templates
+and open the template in the editor.
+-->
+<html>
+    <head>
+        <title>Capture Details Page</title>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <link rel="stylesheet" href="css/style.css">
+    </head>
+    <body>
+        <div><h1>Capture details</h1></div>
+        <p>
+            Please enter data capture details below:
+        </p>
+        <form action="CaptureIDServlet.do" method="POST">
+
+            <h2>Identity number verification</h2>
+
+            <p>
+                Enter the South African identity number
+                you want to validate.
+            </p>
+
+            <table border="0">
+                <tbody>
+                    <tr>
+                        <td>ID Number:</td>
+                        <td>
+                            <input
+                                type="text"
+                                name="idNum"
+                                placeholder="Enter 13-digit ID number"
+                                maxlength="13"
+                                minlength="13"
+                                pattern="[0-9]{13}"
+                                required
+                            />
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td></td>
+                        <td>
+                            <input type="submit" value="VERIFY ID NUMBER">
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+
+        </form>
+    </body>
+</html>

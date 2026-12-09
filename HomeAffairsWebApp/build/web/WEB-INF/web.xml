@@ -1,0 +1,123 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<web-app version="3.1" xmlns="http://xmlns.jcp.org/xml/ns/javaee" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://xmlns.jcp.org/xml/ns/javaee http://xmlns.jcp.org/xml/ns/javaee/web-app_3_1.xsd">
+    <servlet>
+        <servlet-name>StartSessionServlet</servlet-name>
+        <servlet-class>za.ac.tut.web.StartSessionServlet</servlet-class>
+    </servlet>
+    <servlet>
+        <servlet-name>GetTotalServlet</servlet-name>
+        <servlet-class>za.ac.tut.web.GetTotalServlet</servlet-class>
+    </servlet>
+    <servlet>
+        <servlet-name>CaptureDetailServlet</servlet-name>
+        <servlet-class>za.ac.tut.web.CaptureDetailServlet</servlet-class>
+    </servlet>
+    <servlet>
+        <servlet-name>GetIDCapturedServlet</servlet-name>
+        <servlet-class>za.ac.tut.web.GetIDCapturedServlet</servlet-class>
+    </servlet>
+    <servlet>
+        <servlet-name>LogoutServlet</servlet-name>
+        <servlet-class>za.ac.tut.web.LogoutServlet</servlet-class>
+    </servlet>
+    <servlet>
+        <servlet-name>CaptureIDServlet</servlet-name>
+        <servlet-class>za.ac.tut.web.CaptureIDServlet</servlet-class>
+    </servlet>
+    <servlet>
+        <servlet-name>CaptureEmpDetailsServlet</servlet-name>
+        <servlet-class>za.ac.tut.web.CaptureEmpDetailsServlet</servlet-class>
+    </servlet>
+    <servlet-mapping>
+        <servlet-name>StartSessionServlet</servlet-name>
+        <url-pattern>/StartSessionServlet.do</url-pattern>
+    </servlet-mapping>
+    <servlet-mapping>
+        <servlet-name>GetTotalServlet</servlet-name>
+        <url-pattern>/GetTotalServlet.do</url-pattern>
+    </servlet-mapping>
+    <servlet-mapping>
+        <servlet-name>CaptureDetailServlet</servlet-name>
+        <url-pattern>/CaptureDetailServlet.do</url-pattern>
+    </servlet-mapping>
+    <servlet-mapping>
+        <servlet-name>GetIDCapturedServlet</servlet-name>
+        <url-pattern>/GetIDCapturedServlet.do</url-pattern>
+    </servlet-mapping>
+    <servlet-mapping>
+        <servlet-name>LogoutServlet</servlet-name>
+        <url-pattern>/LogoutServlet.do</url-pattern>
+    </servlet-mapping>
+    <servlet-mapping>
+        <servlet-name>CaptureIDServlet</servlet-name>
+        <url-pattern>/CaptureIDServlet.do</url-pattern>
+    </servlet-mapping>
+    <servlet-mapping>
+        <servlet-name>CaptureEmpDetailsServlet</servlet-name>
+        <url-pattern>/CaptureEmpDetailsServlet.do</url-pattern>
+    </servlet-mapping>
+    <session-config>
+        <session-timeout>
+            30
+        </session-timeout>
+    </session-config>
+    <context-param>
+        <param-name>comp</param-name>
+        <param-value>SIRI</param-value>
+    </context-param>
+    <error-page>
+        <exception-type>za.ac.tut.exception.IdentificationCheckException</exception-type>
+        <location>/id_number_exception.jsp</location>
+    </error-page>
+    <error-page>
+        <exception-type>za.ac.tut.exception.InvalidIDException</exception-type>
+        <location>/id_number_exception.jsp</location>
+    </error-page>
+    <security-constraint>
+        <display-name>DataCaptuerConstraint</display-name>
+        <web-resource-collection>
+            <web-resource-name>DataCaptureResources</web-resource-name>
+            <description>Resources available to a data capturer</description>
+            <url-pattern>/capture_details.html</url-pattern>
+        </web-resource-collection>
+        <auth-constraint>
+            <description>Enable authentication of a data capturer</description>
+            <role-name>data_capturer</role-name>
+        </auth-constraint>
+    </security-constraint>
+    <security-constraint>
+        <display-name>ManagerConstraint</display-name>
+        <web-resource-collection>
+            <web-resource-name>ManagerResources</web-resource-name>
+            <description>Resources available to a manager</description>
+            <url-pattern>/get_all_ids.html</url-pattern>
+            <url-pattern>/get_total_id.html</url-pattern>
+        </web-resource-collection>
+        <auth-constraint>
+            <description>Enable aunthentication of a manager</description>
+            <role-name>manager</role-name>
+        </auth-constraint>
+    </security-constraint>
+    <login-config>
+        <auth-method>FORM</auth-method>
+        <realm-name>FRealm</realm-name>
+        <form-login-config>
+            <form-login-page>/login.jsp</form-login-page>
+            <form-error-page>/loginerror.jsp</form-error-page>
+        </form-login-config>
+    </login-config>
+    <security-role>
+        <description>A data capture can capture id's
+</description>
+        <role-name>data_capturer</role-name>
+    </security-role>
+    <security-role>
+        <description>A manager can view all captured id's, get the total number of ids captured by a specific data capturer
+</description>
+        <role-name>manager</role-name>
+    </security-role>
+    <error-page>
+        <error-code>403</error-code>
+        <location>/user_forbbiden.jsp</location>
+    </error-page>
+</web-app>
